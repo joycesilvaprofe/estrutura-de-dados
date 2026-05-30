@@ -38,7 +38,7 @@ public:
 
     // Adiciona no início — O(1)
     void entrar(const string& nome) {
-        NodoLobby* novo = new NodoLobby{ nome, head };
+        NodoLobby* novo = new NodoLobby{ nome, head }; // <- heap, sem limite fixo
         head = novo;
         tamanho++;
         cout << "[LOBBY] " << nome << " entrou. Total: " << tamanho << " jogador(es).\n";
@@ -53,7 +53,7 @@ public:
             if (atual->nome == nome) {
                 if (ant) ant->prox = atual->prox;
                 else     head      = atual->prox;
-                delete atual;
+                delete atual; // <- libera memória alocada no heap
                 tamanho--;
                 cout << "[LOBBY] " << nome << " saiu. Total: " << tamanho << " jogador(es).\n";
                 return true;
@@ -116,9 +116,9 @@ public:
     // Adiciona no fundo da fila — O(1)
     void enqueue(const string& nome) {
         NodoFila* novo = new NodoFila{ nome, nullptr };
-        if (!back) { front = back = novo; }
-        else       { back->prox = novo; back = novo; }
-        tamanho++;
+        if (!back) { front = back = novo; } // fila vazia
+        else       { back->prox = novo; back = novo; } // fila não vazia
+        tamanho++; // incrementa o tamanho da fila
         cout << "[FILA] " << nome << " entrou na fila. Posição: " << tamanho << ".\n";
     }
 
@@ -132,7 +132,7 @@ public:
         NodoFila* tmp = front;
         front = front->prox;
         if (!front) back = nullptr;
-        delete tmp;
+        delete tmp; // <- libera memória alocada no heap
         tamanho--;
         cout << "[FILA] " << nome << " saiu da fila e entrou no servidor.\n";
         return nome;
@@ -271,7 +271,7 @@ int main() {
 
     // Demonstra que não há limite de 100
     cout << "\n[LOBBY] Adicionando mais 5 jogadores (sem travar)...\n";
-    for (int i = 1; i <= 5; i++)
+    for (int i = 1; i <= 5; i++) //  lobby já tinha 4 jogadores e continuou crescendo sem nenhum travamento
         lobby.entrar("Extra" + to_string(i));
     lobby.listar();
 
